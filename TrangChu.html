@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRAFTI3</title>
+    <style>
+        body{
+            background-color: #fae2e2;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        /*container*/
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        section { padding: 70px 0; }
+
+        /*menu*/
+
+        .menu {
+            display: flex;                  
+            align-items: center;            
+            gap: 20px;                      
+            width: 100%;
+            height: 60px;                   
+            padding: 0 20px;
+            background-color: #cadede;
+            border-top: 1px solid #8ad4d5; 
+            border-bottom: 1px solid #8ad4d5;
+        }
+        
+        .logo {        
+            display: block;
+            color: #fff;
+            font-size: 30px;
+        }
+
+        
+        .nav {
+            flex: 1;
+            display: flex;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .nav > li {                         /* dấu ">" = chỉ li cấp 1, không ảnh hưởng menu con */
+            flex: 1;
+            position: relative;             
+            text-align: center;
+        }
+        .nav a {
+            display: block;
+            text-decoration: none;
+            color: #54d8da;
+            line-height: 60px;
+            }
+        .nav a:hover {color: #fff; font-weight: bold;}
+
+        .nav ul {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 100%;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            background-color: #cadede;
+            z-index: 10;                    /* nổi lên trên nội dung bên dưới */
+        }
+        .nav ul a {
+            line-height: 35px;
+            white-space: nowrap;
+        }
+        .nav li:hover > ul {
+            display: block;
+        }
+
+        /*HERO*/
+        .hero {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 30px;
+            text-align: center;
+            color: #ffb6ba;
+            background: #fff;
+            border-radius: 16px;
+            margin-top: 30px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+
+        .hero a {
+            display: inline-block;
+            padding: 12px 32px;
+            background: #ffb6ba;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .hero a:hover {
+            background: #fdcdcd;
+        }
+    /*GIOI THIEU*/
+
+        .about { 
+            background-color:#fdcdcd;
+            margin-top: 120px;
+        }
+        .about h3{
+            color: #fff;
+            max-width: 850px;
+            margin: 0 auto 30px;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /*chia 3 cột bằng nhau*/
+            gap: 25px;
+        }
+
+        .about-item {
+            background: #fff;
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .about-item .icon { font-size: 40px; }
+        .about-item p { margin: 0; color: #666; }
+
+        /*loại san pham*/
+
+        .product-title h1{color: #8ad4d5;text-align: center;}
+        
+
+        .Product{
+            background-color: #cadede;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product {
+            border-radius: 12px;
+            overflow: hidden;
+            background: #8ad4d5;
+        }
+
+        .product:hover {
+            background-color: #54d8da;
+        }
+
+        .product-img {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+        }
+        .product-info { padding: 18px; }
+        .product-info h3 { margin: 0 0 6px; color: #fff;text-align: center; }
+
+
+        /*Phần liên Hệ*/
+        
+        
+
+        .contact-form {
+            max-width: 560px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 12px 15px;
+            border: 1px solid #ccd;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--menu-bg);
+        }
+        .btn {
+            color: #ffb6ba;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: #fff;
+            border-color: #ffb6ba;
+        }
+        .btn:hover{background-color: #fdcdcd;color: #fff;}
+        .contact-form .btn { align-self: center; }
+
+
+        footer{
+            background-color: #fdcdcd;
+            color: #fff;
+            padding: 30px;
+            text-align: center;
+        }
+
+        /* Phần Responsive:))*/
+
+    </style>
+</head>
+<body>
+    <header class="menu">
+        <a href="#" class="logo" style="text-decoration: none;">
+            <b>Crafti3</b>
+        </a>
+
+        <ul class="nav">
+            <li><a href="#">Tin tức</a></li>
+            <li><a href="#">Giới thiệu</a></li>
+            <li>
+                <a href="#sp">Sản phẩm</a>
+                <ul>
+                    <li><a href="#">Đồ len</a></li>
+                    <li><a href="#">Gốm</a></li>
+                    <li><a href="#">Vòng tay</a></li>
+                    <li><a href="#">Pin cài</a></li>
+                    <li><a href="#">Thiệp</a></li>
+                    <li><a href="#">Khác</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Tuyển dụng</a></li>
+            <li><a href="#">Điều khoản</a></li>
+            <li><a href="#">Bảo mật</a></li>
+            <li><a href="#lh">Liên hệ</a></li>
+        </ul>
+    </header>
+    <section class="hero">
+        <h1>CRAFTI3</h1>
+        <p><i>Tiệm nhỏ chuyên các món đồ handmade xinh xắn được làm bằng cả trái tim.
+            Nhận thiết kế và làm quà tặng theo yêu cầu - giúp bạn gửi gắm những điều ngọt ngào nhất
+        </i></p>
+        <a href="#sp">Bắt đầu ngay</a>
+    </section>
+    <section class="about">
+        <h3>
+            Đặt sự hài lòng của khách hàng lên hàng đầu, Crafti3 luôn giữ đúng tiến độ, 
+            làm đúng mẫu mã và chăm chút từng đường nét để mỗi sản phẩm đến tay bạn đều xứng đáng với sự tin tưởng
+        </h3>
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-item">
+                    <div class="icon">🤲</div>
+                    <h3>Làm thủ công 100%</h3>
+                    <p>Không sản xuất công nghiệp hàng loạt, mỗi sản phẩm là một phiên bản riêng biệt được hoàn thiện kỹ lưỡng từng đường nét</p>
+                </div>
+                <div class="about-item">
+                    <div class="icon">🌿</div>
+                    <h3>Chất liệu thân thiện</h3>
+                    <p>
+                        Sử dụng nguồn nguyên liệu tuyển chọn kỹ lưỡng, kết hợp cùng kỹ thuật thủ công khéo léo, 
+                        sản phẩm đảm bảo độ hoàn thiện sắc nét, giữ phom dáng bền lâu và thân thiện với người dùng
+                    </p>
+                </div>
+                <div class="about-item">
+                    <div class="icon">🎁</div>
+                    <h3>Quà tặng ý nghĩa</h3>
+                    <p>Chuyên sản phẩm thủ công 100%: Tinh tế trong thiết kế, bền bỉ trong chất liệu. 
+                        Nhận thiết kế & cá nhân hóa theo yêu cầu riêng của bạn</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="sp" class="product-title">
+        <h1>CÁC LOẠI SẢN PHẨM CỦA CRAFTI3</h1>
+    </section>
+    <section class="Product">
+        <div class="container">
+            <div class="product-grid">
+                <div class="product">
+                    <div class="product-img"></div>
+                    <div class="product-info">
+                        <h3>Sản phẩm len</h3>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="product-img"></div>
+                    <div class="product-info">
+                        <h3>Gốm</h3>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="product-img"></div>
+                    <div class="product-info">
+                        <h3>Vòng tay</h3>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="product-img"></div>
+                    <div class="product-info">
+                        <h3>Pin cài</h3>
+                    </div>
+                </div>
+                <div href="" class="product">
+                    <div class="product-img">
+                        <img src=""/>
+                    </div>
+                    <div class="product-info">
+                        <h3>Thiệp handmade</h3>
+                    </div>
+                </div>
+                <div href="" class="product">
+                    <div class="product-img">
+                        <img src=""/>
+                    </div>
+                    <div class="product-info">
+                        <h3>Các sản phẩm khác</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="lh">
+        <div class="container" style="background-color: #fff; padding: 10px;">
+            <div style="color: #ffb6ba; text-align: center;">
+            <h2>Liên hệ</h2>
+            <p>Để lại lời nhắn, chúng mình sẽ phản hồi sớm nhất</p>
+            </div>
+            <form class="contact-form" onsubmit="alert('Cảm ơn bạn! Chúng tôi sẽ liên hệ lại sớm.'); this.reset(); return false;">
+                <input type="email" placeholder="Email" required>
+                <textarea rows="5" placeholder="Nội dung tin nhắn" required></textarea>
+                <button type="submit" class="btn">Gửi tin nhắn</button>
+            </form>
+        </div>
+    </section>
+</body>
+<footer>
+    <p><b>Nhóm Crafti3</b> - project cuối kỳ</p>
+    <p>Email: Crafti3@gmail.com | Hotline: 09xxxxxxxx</p>
+</footer>
+</html>
