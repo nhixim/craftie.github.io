@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cửa hàng Crafti3</title>
+    <style>
+        body{
+            background-color: #fae2e2;
+            font-family: Arial, Helvetica, sans-serif;
+            margin:0;
+        }
+
+        /*menu*/
+
+        .menu {
+            display: flex;                  
+            align-items: center;            
+            gap: 20px;                      
+            width: 100%;
+            height: 60px;                   
+            padding: 0 20px;
+            background-color: #cadede;
+            border-top: 1px solid #8ad4d5; 
+            border-bottom: 1px solid #8ad4d5;
+        }
+        
+        .logo {        
+            display: block;
+            color: #fff;
+            font-size: 30px;
+        }
+
+        
+        .nav {
+            flex: 1;
+            display: flex;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .nav > li {                         /* dấu ">" = chỉ li cấp 1, không ảnh hưởng menu con */
+            flex: 1;
+            position: relative;             
+            text-align: center;
+        }
+        .nav a {
+            display: block;
+            text-decoration: none;
+            color: #54d8da;
+            line-height: 60px;
+            }
+        .nav a:hover {color: #fff; font-weight: bold;}
+
+        .nav ul {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 100%;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            background-color: #cadede;
+            z-index: 10;                    /* nổi lên trên nội dung bên dưới */
+        }
+        .nav ul a {
+            line-height: 35px;
+            white-space: nowrap;
+        }
+        .nav li:hover > ul {
+            display: block;
+        }
+
+        footer{
+            background-color: #fdcdcd;
+            color: #fff;
+            padding: 30px;
+            text-align: center;
+        }
+        a{text-decoration: none;}
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;}
+
+        /*Phần cửa hàng*/
+        /*phần tiện ich*/
+        /* Dải chứa thanh tìm kiếm */
+.search-bar {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.search {
+    display: flex;
+    width: 100%;
+    max-width: 600px;
+}
+
+.search input {
+    flex: 1;                      /* ô nhập chiếm hết chỗ, nút giữ nguyên kích thước */
+    height: 44px;
+    padding: 0 18px;
+    border: 1px solid #8ad4d5;
+    border-right: none;
+    border-radius: 22px 0 0 22px;
+    font-size: 15px;
+    outline: none;
+}
+
+.search button {
+    height: 44px;
+    padding: 0 22px;
+    border: 1px solid #cadede;
+    border-radius: 0 22px 22px 0;
+    background-color: #cadede;
+    color: #fff;
+}
+.search button:hover { background-color:#54d8da; }
+
+        .cart-link {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);  /* canh giữa theo chiều dọc */
+            font-size: 28px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 10px;
+            background-color: #ffb6ba;
+            color: #fff;
+            font-size: 12px;
+            line-height: 20px;
+            text-align: center;
+        }
+        .breadcrumb { font-size: 14px; color: #666; margin-left: 40px;}
+        .breadcrumb a {  color: #666; }
+        .breadcrumb a:hover { text-decoration: underline; }
+
+
+        /*sidebar*/
+        .shop {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+            padding: 40px 0 60px;
+        }
+        .sidebar { align-self: start; }
+
+        .filter-box {
+            background: #cadede;
+            border: 3px solid #54d8da;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            color:#fff;
+        }
+        .filter-box h3 { margin: 0 0 12px; font-size: 17px; }
+        .filter-box label { display: block; padding: 5px 0; font-size: 15px; }
+        .filter-box input[type="radio"] { margin-right: 8px; accent-color:#666; }
+        .count { color: #666; font-size: 13px; }
+
+        /*Thanh cong cu*/
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+        }
+        .toolbar select {
+            padding: 8px 12px;
+            border: 2px solid #ffb6ba;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #ffb6ba;
+        }
+
+        .product-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 12px 22px;
+            border-radius: 8px;
+            background: #ffb6ba;
+            color: #fff;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+            z-index: 200;
+        }
+.toast.show { opacity: 1; transform: translateY(0); }
+
+        /*Thẻ sản phẩm (JS tạo ra)*/
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+        }
+        .product {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            border: 2px solid #cadede;
+        }
+        .product:hover { border-color: #54d8da; }
+        .product-img {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+        }
+        .product-info { padding: 14px; }
+        .product-info h3 { margin: 4px 0; font-size: 16px; color: #555; }
+        .product-cat { font-size: 12px; color: #8ad4d5; }
+        .stars { color: #ffb6ba; margin: 4px 0; }
+        .price-now { color: #ff7f87; font-weight: bold; }
+        .price-old { color: #999; text-decoration: line-through; font-size: 13px; margin-left: 6px; }
+        .badge {
+            position: absolute;
+            top: 10px; left: 10px;
+            background: #ffb6ba;
+            color: #fff;
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 10px;
+        }
+        .btn-add {
+            width: 100%;
+            margin-top: 10px;
+            padding: 9px;
+            border: none;
+            border-radius: 8px;
+            background: #ffb6ba;
+            color: #fff;
+            cursor: pointer;
+        }
+        .btn-add:hover { background: #fdcdcd; }
+        .empty { grid-column: 1 / -1; text-align: center; padding: 40px; color: #666; }
+    </style>
+</head>
+<body>
+    <header class="menu">
+        <a href="/BAICUOIKY/TrangChu.html" class="logo" target="_blank" style="text-decoration: none;">
+            <b>Crafti3</b>
+        </a>
+
+        <ul class="nav">
+            <li><a href="#">Tin tức</a></li>
+            <li><a href="/BAICUOIKY/about.html">Giới thiệu</a></li>
+            <li>
+                <a href="#sp">Sản phẩm</a>
+                <ul>
+                    <li><a href="CuaHang.html?cat=len">Đồ len</a></li>
+                    <li><a href="CuaHang.html?cat=gom">Gốm</a></li>
+                    <li><a href="CuaHang.html?cat=vongtay">Vòng tay</a></li>
+                    <li><a href="CuaHang.html?cat=pincai">Pin cài</a></li>
+                    <li><a href="CuaHang.html?cat=thiep">Thiệp</a></li>
+                    <li><a href="CuaHang.html">Khác</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Tuyển dụng</a></li>
+            <li><a href="#">Điều khoản</a></li>
+            <li><a href="#">Bảo mật</a></li>
+            <li><a href="#">Đăng nhập</a></li>
+            <li><a href="#lh">Liên hệ</a></li>
+        </ul>
+    </header>
+        <!--Tien ich-->
+
+
+    <div class="search-bar">
+        <form class="search" onsubmit="return false;">
+            <input type="search" id="searchInput" placeholder="Tìm kiếm sản phẩm...">
+            <button type="submit">TÌM</button>
+        </form>
+
+    <a href="#" class="cart-link" title="Giỏ hàng">🛒<span class="cart-count" id="cartCount">0</span></a>
+    </div>
+
+    <div class="breadcrumb"><a href="/BAICUOIKY/TrangChu.html">Trang chủ</a> /<a href="/BAICUOIKY/CuaHang.html">Cửa hàng</a> </div>
+
+
+    <!---sidebar-->
+    <main class="container shop">
+
+        <aside class="sidebar">
+            <div class="filter-box">
+                <h3>Danh mục</h3>
+                <div id="catFilter"></div>
+            </div>
+
+            <div class="filter-box">
+                <h3>Mức giá</h3>
+                <label><input type="radio" name="price" value="all" checked> Tất cả</label>
+                <label><input type="radio" name="price" value="0-50000"> Dưới 50.000đ</label>
+                <label><input type="radio" name="price" value="50000-100000"> 50.000đ - 100.000đ</label>
+                <label><input type="radio" name="price" value="100000-200000"> 100.000đ - 200.000đ</label>
+                <label><input type="radio" name="price" value="200001-99999999"> Trên 200.000đ</label>
+            </div>
+        </aside>
+
+        <section>
+            <div class="toolbar">
+                <span id="resultText" style="flex:1; color:#666; font-size:14px;"></span>
+                <select id="sortSelect">
+                <option value="default">Mặc định</option>
+                <option value="price-asc">Giá: thấp đến cao</option>
+                <option value="price-desc">Giá: cao đến thấp</option>
+                <option value="name">Tên A - Z</option>
+                <option value="sale">Đang giảm giá</option>
+                </select>
+            </div>
+
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+
+    </main>
+    <div class="toast" id="toast"></div>
+
+    <script src="sanpham.js"></script>
+
+    <footer>
+    <p><b>Nhóm Crafti3</b> - project cuối kỳ</p>
+    <p>Email: Crafti3@gmail.com | Hotline: 09xxxxxxxx</p>
+</footer>
+</body>
+</html>
