@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>About</title>
     <style>
         body{
             background-color: #fae2e2;
             text-align: center;color: #fff;
-            margin:0; padding: 20px;
+            margin:0;
         }
         h1{ font-weight: bold;}
 
@@ -18,18 +19,56 @@
             display: flex;
             flex-direction: column;
         }
-        a {
+        body {
+            background-color: #fae2e2;
+            text-align: center;
+            color: #fff;
+            margin: 0;
+        }
+        h1 { font-weight: bold; }
+
+        .about-section {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 30px 0;
+            border-radius: 16px;
+            background-color: #ffb6ba;
+            display: flex;
+            flex-direction: column;
+        }
+        /*chỉ xài backbtn cho nút về home*/
+        .back-btn {
+            display: inline-block;
             border: 1px solid #54d8da;
             background-color: #cadede;
-            color:#54d8da;
-            padding : 20px; text-decoration: none;
-            width: 40px;
-            margin: 50px auto;
+            color: #54d8da;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 20px auto 50px;
         }
-        a:hover{background-color:#8ad4d5; color: #fff;}
+        .back-btn:hover {
+            background-color: #8ad4d5;
+            color: #fff;
+        }
     </style>
 </head>
 <body>
+    <header class="menu">
+        <a href="index.html" class="logo"><b>Crafti3</b></a>
+        <ul class="nav">
+            <li><a href="tintuc.html">Tin tức</a></li>
+            <li><a href="about.html" class="active">Giới thiệu</a></li>
+            <li><a href="shop.html">Sản phẩm</a></li>
+            <li><a href="tuyendung.html">Tuyển dụng</a></li>
+            <li><a href="#">Điều khoản</a></li>
+            <li><a href="#">Bảo mật</a></li>
+            <li><a href="index.html">Liên hệ</a></li>
+            <li><a href="login.html">Đăng nhập</a></li>
+        </ul>
+    </header>
+
     <h1 style="font-size: 100px; color:#ffb6ba">CRAFTI3</h1>
     <section style="background-color: #ffb6ba;">
         <h1 style="font-size: 50px;">ABOUT US</h1>
@@ -47,7 +86,7 @@
         <p style="padding: 50px; padding-top: 0px;font-size: 20px;"><i><b>Crafti3 — Nơi những ý tưởng nhỏ bé được hiện thực hóa bằng đôi tay khéo léo và trái tim tận tâm.<br> 
             Chuyên chế tác quà tặng & phụ kiện thủ công độc bản theo yêu cầu.</b></i></p>
     </section>
-    <a href="/TrangChu.html">Về trang chủ</a>
+    <a class="back-btn" href="index.html" style="width: auto;">Về trang chủ</a>
     
 </body>
 </html>
