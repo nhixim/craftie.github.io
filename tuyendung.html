@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuyển dụng - CRAFTI3</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .job-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .job-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 14px;
+            border-left: 6px solid #8ad4d5;
+        }
+        .job-card h3 {
+            color: #ffb6ba;
+            margin-top: 0;
+        }
+        .apply-box {
+            background: #fff;
+            padding: 35px;
+            border-radius: 16px;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .apply-box h2 {
+            color: #ffb6ba;
+            text-align: center;
+            margin-top: 0;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #666;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cadede;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+    <header class="menu">
+        <a href="index.html" class="logo"><b>Crafti3</b></a>
+        <ul class="nav">
+            <li><a href="tintuc.html">Tin tức</a></li>
+            <li><a href="about.html">Giới thiệu</a></li>
+            <li><a href="shop.html">Sản phẩm</a></li>
+            <li><a href="tuyendung.html" class="active">Tuyển dụng</a></li>
+            <li><a href="#">Điều khoản</a></li>
+            <li><a href="#">Bảo mật</a></li>
+            <li><a href="index.html">Liên hệ</a></li>
+            <li><a href="login.html">Đăng nhập</a></li>
+        </ul>
+    </header>
+
+    <div class="page-header">
+        <h1>TRỞ THÀNH MẢNH GHÉP CỦA CRAFTI3</h1>
+        <p>Tiệm của chúng mình luôn chào đón những bạn trẻ có sự đam mê, yêu thích sáng tạo và công việc thủ công để đồng hành cùng chúng mình nè (❁´◡`❁)</p>
+    </div>
+
+    <div class="container">
+        <div class="job-grid">
+            <div class="job-card">
+                <h3>Cộng tác viên làm sản phẩm móc len & thủ công</h3>
+                <p><b>Hình thức:</b> Làm việc tại nhà (Part-time / Theo sản phẩm)</p>
+                <p><b>Yêu cầu:</b> Biết cách móc len cơ bản, tỉ mỉ, đảm bảo đúng tiến độ giao hàng và mẫu mã của tiệm.</p>
+            </div>
+            <div class="job-card">
+                <h3>Cộng tác viên đóng gói & tư vấn khách hàng</h3>
+                <p><b>Hình thức:</b> Bán thời gian tại tiệm (Ca sáng / Ca chiều)</p>
+                <p><b>Yêu cầu:</b> Cẩn thận, khéo tay gói quà, yêu thích trò chuyện và tư vấn mẫu cho khách.</p>
+            </div>
+        </div>
+
+        <div class="apply-box">
+            <h2>Gửi thông tin ứng tuyển</h2>
+            <form onsubmit="alert('Cảm ơn bạn đã ứng tuyển! Crafti3 sẽ liên hệ phỏng vấn sớm nhất.'); this.reset(); return false;">
+                <div class="form-group">
+                    <label>Họ và tên</label>
+                    <input type="text" required placeholder="Nhập họ tên của bạn">
+                </div>
+                <div class="form-group">
+                    <label>Số điện thoại / Zalo</label>
+                    <input type="tel" required placeholder="09xxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>Vị trí mong muốn</label>
+                    <select>
+                        <option>CTV móc len & thủ công</option>
+                        <option>CTV đóng gói & tư vấn</option>
+                        <option>Thiết kế thiệp / Vẽ gốm</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Giới thiệu ngắn về kỹ năng thủ công của bạn</label>
+                    <textarea rows="4" required placeholder="Ví dụ: Mình đã móc len được 1 năm..."></textarea>
+                </div>
+                <div style="text-align: center;">
+                    <button type="submit" class="btn">Nộp hồ sơ ngay</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p><b>Nhóm Crafti3</b> - project cuối kỳ</p>
+        <p>Email: Crafti3@gmail.com | Hotline: 09xxxxxxxx</p>
+    </footer>
+</body>
+</html>
