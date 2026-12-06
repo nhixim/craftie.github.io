@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng - Crafti3</title>
+    <style>
+        /* Không có dòng này thì thuộc tính hidden bị display:flex/grid ghi đè */
+        [hidden] { display: none !important; }
+
+        body{
+            background-color: #fae2e2;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+        }
+        a { text-decoration: none; }
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+        .page-title { color: #555; }
+
+        /*menu*/
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            height: 60px;
+            padding: 0 20px;
+            box-sizing: border-box;
+            background-color: #cadede;
+            border-top: 1px solid #8ad4d5;
+            border-bottom: 1px solid #8ad4d5;
+        }
+        .logo { display: block; color: #fff; font-size: 30px; }
+        .nav {
+            flex: 1;
+            display: flex;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .nav > li { flex: 1; position: relative; text-align: center; }
+        .nav a {
+            display: block;
+            text-decoration: none;
+            color: #54d8da;
+            line-height: 60px;
+        }
+        .nav a:hover {color: #fff; font-weight: bold;}
+        .nav ul {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 100%;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            background-color: #cadede;
+            z-index: 10;
+        }
+        .nav ul a { line-height: 35px; white-space: nowrap; }
+        .nav li:hover > ul { display: block; }
+
+        .topbar {
+            position: relative;
+            padding: 15px 40px;
+        }
+        .breadcrumb { font-size: 14px; color: #666; }
+        .breadcrumb a { color: #666; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .cart-link {
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 28px;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 10px;
+            background-color: #ffb6ba;
+            color: #fff;
+            font-size: 12px;
+            line-height: 20px;
+            text-align: center;
+        }
+
+        /* ========== BỐ CỤC: danh sách | tóm tắt ========== */
+        .cart-layout { display: grid; grid-template-columns: 1fr 360px; gap: 30px; align-items: start; margin-bottom: 40px; }
+
+        .panel { background: #fff; border-radius: 14px; padding: 24px 26px; margin-bottom: 25px; }
+        .panel h2 { margin: 0 0 18px; font-size: 20px; color: #54d8da; }
+
+        /* ----- Dòng sản phẩm trong giỏ ----- */
+        .cart-head, .cart-row {
+            display: grid;
+            grid-template-columns: 1fr 120px 130px 40px;   /* sản phẩm | số lượng | thành tiền | xoá */
+            gap: 15px; align-items: center;
+        }
+        .cart-head { padding: 0 0 10px; font-size: 13px; color: #888; text-transform: uppercase; }
+        .cart-row { padding: 16px 0; }
+        .prod { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .thumb {
+            width: 68px; height: 68px; border-radius: 10px; flex-shrink: 0; overflow: hidden;
+            display: flex; align-items: center; justify-content: center; font-size: 34px;
+        }
+        .thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .prod-info a { color: #555; font-weight: bold; }
+        .prod-info a:hover { color: #54d8da; }
+        .prod-info small { display: block; color: #999; }
+        .unit-price { font-size: 14px; color: #666; }
+        .unit-price s { color: #bbb; margin-left: 4px; }
+
+        .qty-box { display: inline-flex; border-radius: 8px; overflow: hidden; }
+        .qty-box button { width: 30px; height: 34px; border: none; background: #fdf0f0; font-size: 17px; cursor: pointer; }
+        .qty-box button:hover { background: #cadede; }
+        .qty-box input { width: 42px; height: 34px; border: none; background: #fdf0f0; text-align: center; font-size: 15px; outline: none; }
+        .qty-box input::-webkit-outer-spin-button, .qty-box input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+        .line-total { font-weight: bold; color: #ff7f87; text-align: right; }
+        .remove { border: none; background: none; font-size: 20px; cursor: pointer; color: #bbb; }
+        .remove:hover { color: #ff7f87; }
+
+        .cart-actions { display: flex; justify-content: space-between; margin-top: 18px; }
+
+        /* ----- Form giao hàng ----- */
+        .field { margin-bottom: 14px; }
+        .field label { display: block; margin-bottom: 5px; font-size: 14px; font-weight: bold; color: #555; }
+        .field input, .field textarea {
+            width: 100%; padding: 11px 14px; border: none; border-radius: 8px; background: #fdf0f0;
+            font-size: 15px; font-family: inherit; outline: none; box-sizing: border-box;
+        }
+        .field input:focus, .field textarea:focus { background: #fae2e2; }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .pay-option {
+            display: flex; align-items: center; gap: 10px; padding: 11px 14px; margin-bottom: 8px;
+            border-radius: 8px; background: #fdf0f0; cursor: pointer; font-size: 15px;
+        }
+        .pay-option:has(input:checked) { background: #fae2e2; }
+        .pay-option input { accent-color: #ff9aa0; }
+
+        /* ----- Tóm tắt đơn hàng ----- */
+        .summary { position: sticky; top: 20px; }
+        .sum-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 15px; }
+        .sum-total { margin-top: 8px; padding-top: 14px; font-size: 18px; font-weight: bold; }
+        .sum-total span:last-child { color: #ff7f87; font-size: 24px; }
+
+        .btn {
+            padding: 12px 28px; border: none; border-radius: 30px;
+            background: #ffb6ba; color: #fff; font-size: 16px; cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .btn:hover { background: #ff9aa0; transform: translateY(-2px); }
+        .btn-block { display: block; width: 100%; text-align: center; margin-top: 12px; }
+        .btn-light { background: #e9f1f1; color: #4a9fa0; }
+        .btn-light:hover { background: #cadede; }
+        .btn-small { padding: 9px 18px; font-size: 14px; }
+        .msg-error { margin: 0 0 14px; padding: 10px 14px; border-radius: 8px; background: #fdecea; color: #b23b34; font-size: 14px; }
+
+        /* ----- Giỏ trống / Đặt hàng thành công ----- */
+        .state-box { text-align: center; padding: 70px 20px; }
+        .state-box .big { font-size: 80px; }
+        .state-box h2 { margin: 10px 0 8px; color: #54d8da; font-size: 26px; }
+        .state-box p { color: #777; margin: 0 0 22px; }
+        .order-code { display: inline-block; padding: 6px 18px; border-radius: 20px; background: #fff; font-weight: bold; color: #54d8da; margin-bottom: 20px; }
+        .state-box .btn { display: inline-block; margin: 4px; }
+
+        /*Cửa sổ đăng nhập*/
+        .modal {
+            position: fixed; inset: 0; z-index: 300;
+            background: rgba(30, 50, 48, 0.55);
+            display: flex; align-items: center; justify-content: center; padding: 20px;
+        }
+        .modal-card {
+            position: relative; width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto;
+            background: #fff; border-radius: 16px;
+        }
+        .modal-close {
+            position: absolute; top: 10px; right: 14px; border: none; background: none;
+            font-size: 22px; color: #999; cursor: pointer; z-index: 2;
+        }
+        .modal-close:hover { color: #ff7f87; }
+        .auth-tabs { display: flex; }
+        .auth-tabs button {
+            flex: 1; padding: 16px; border: none; background: #fdf0f0; font-size: 16px;
+            cursor: pointer; color: #888;
+        }
+        .auth-tabs button.active { background: #fff; color: #54d8da; font-weight: bold; }
+        .auth-body { padding: 24px 28px 28px; }
+        .auth-body h2 { margin: 0 0 4px; font-size: 21px; color: #54d8da; }
+        .auth-body .sub { margin: 0 0 18px; color: #888; font-size: 14px; }
+
+        /* ========== THÔNG BÁO + FOOTER ========== */
+        .toast {
+            position: fixed; bottom: 30px; right: 30px; padding: 12px 22px; border-radius: 8px;
+            background: #ffb6ba; color: #fff; opacity: 0; transform: translateY(20px);
+            transition: opacity 0.3s, transform 0.3s; pointer-events: none; z-index: 400;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        footer { background-color: #fdcdcd; color: #fff; padding: 30px; text-align: center; }
+
+        @media (max-width: 860px) {
+            .cart-layout { grid-template-columns: 1fr; }
+            .summary { position: static; }
+        }
+    </style>
+</head>
+<body>
+    <header class="menu">
+        <a href="TrangChu.html" class="logo">
+            <b>Crafti3</b>
+        </a>
+
+        <ul class="nav">
+            <li><a href="#">Tin tức</a></li>
+            <li><a href="about.html">Giới thiệu</a></li>
+            <li>
+                <a href="CuaHang.html">Sản phẩm</a>
+                <ul>
+                    <li><a href="CuaHang.html?cat=len">Đồ len</a></li>
+                    <li><a href="CuaHang.html?cat=gom">Gốm</a></li>
+                    <li><a href="CuaHang.html?cat=vongtay">Vòng tay</a></li>
+                    <li><a href="CuaHang.html?cat=pincai">Pin cài</a></li>
+                    <li><a href="CuaHang.html?cat=thiep">Thiệp</a></li>
+                    <li><a href="CuaHang.html">Khác</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Tuyển dụng</a></li>
+            <li><a href="#">Điều khoản</a></li>
+            <li><a href="#">Bảo mật</a></li>
+            <li><a href="#">Đăng nhập</a></li>
+            <li><a href="TrangChu.html#lh">Liên hệ</a></li>
+        </ul>
+    </header>
+
+    <div class="topbar">
+        <div class="breadcrumb">
+            <a href="TrangChu.html">Trang chủ</a> /
+            <a href="CuaHang.html">Cửa hàng</a> /
+            <span id="crumbName">Giỏ hàng</span>
+        </div>
+        <a href="GioHang.html" class="cart-link" title="Giỏ hàng">🛒<span class="cart-count" id="cartCount">0</span></a>
+    </div>
+
+    <main class="container">
+        <h1 class="page-title" id="pageTitle">Giỏ hàng của bạn</h1>
+
+        <!-- Giỏ trống -->
+        <div id="emptyView" class="state-box" hidden>
+            <div class="big">🛒</div>
+            <h2>Giỏ hàng đang trống</h2>
+            <a href="CuaHang.html" class="btn">Đến cửa hàng</a>
+        </div>
+
+        <!-- Đặt hàng thành công -->
+        <div id="doneView" class="state-box" hidden>
+            <div class="big">🎉</div>
+            <h2>Đặt hàng thành công!</h2>
+            <div class="order-code" id="doneCode"></div>
+            <p id="doneText"></p>
+            <a href="CuaHang.html" class="btn">Tiếp tục mua sắm</a>
+            <a href="TrangChu.html" class="btn btn-light">Về trang chủ</a>
+        </div>
+
+        <!-- Giỏ có hàng -->
+        <div id="cartView" class="cart-layout" hidden>
+
+            <div>
+                <div class="panel">
+                    <div class="cart-head">
+                        <span>Sản phẩm</span><span>Số lượng</span><span style="text-align:right;">Thành tiền</span><span></span>
+                    </div>
+                    <div id="cartRows"></div>
+                    <div class="cart-actions">
+                        <a href="CuaHang.html" class="btn btn-light btn-small">← Tiếp tục mua sắm</a>
+                        <button type="button" class="btn btn-light btn-small" id="clearBtn">Xoá toàn bộ giỏ</button>
+                    </div>
+                </div>
+
+                <!-- Thông tin giao hàng -->
+                <form class="panel" id="checkoutForm" novalidate>
+                    <h2>Thông tin giao hàng</h2>
+                    <div class="msg-error" id="formMsg" hidden></div>
+                    <div class="row-2">
+                        <div class="field"><label for="coName">Họ và tên</label><input type="text" id="coName" autocomplete="name"></div>
+                        <div class="field"><label for="coPhone">Số điện thoại</label><input type="tel" id="coPhone" autocomplete="tel"></div>
+                    </div>
+                    <div class="field"><label for="coAddr">Địa chỉ nhận hàng</label>
+                        <textarea id="coAddr" rows="2" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành"></textarea></div>
+                    <div class="field"><label for="coNote">Ghi chú (không bắt buộc)</label>
+                        <input type="text" id="coNote" placeholder="Ví dụ: gói quà, viết lời chúc..."></div>
+
+                    <h2 style="margin-top:22px;">Phương thức thanh toán</h2>
+                    <label class="pay-option"><input type="radio" name="pay" value="cod" checked>Tiền mặt (COD)</label>
+                    <label class="pay-option"><input type="radio" name="pay" value="bank">Ngân hàng</label>
+                    <label class="pay-option"><input type="radio" name="pay" value="momo">Ví điện tử</label>
+                </form>
+            </div>
+
+            <!-- Tóm tắt -->
+            <aside class="panel summary">
+                <h2>Tóm tắt đơn hàng</h2>
+                <div class="sum-row"><span>Tạm tính (<span id="sumQty">0</span> sản phẩm)</span><span id="sumSub">0đ</span></div>
+                <div class="sum-row"><span>Phí vận chuyển</span><span id="sumShip">0đ</span></div>
+                <div class="sum-row sum-total"><span>Tổng cộng</span><span id="sumTotal">0đ</span></div>
+                <button type="button" class="btn btn-block" id="orderBtn">Đặt hàng</button>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Chỉ bật khi bấm Đặt hàng mà chưa đăng nhập -->
+    <div class="modal" id="authModal" hidden>
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="authClose" aria-label="Đóng">✕</button>
+            <div class="auth-tabs">
+                <button type="button" id="tabLogin" class="active">Đăng nhập</button>
+                <button type="button" id="tabRegister">Đăng ký</button>
+            </div>
+            <div class="auth-body">
+                <form id="loginForm" novalidate>
+                    <h2>Đăng nhập</h2>
+                    <div class="msg-error" id="loginMsg" hidden></div>
+                    <div class="field"><label for="loginEmail">Email</label><input type="email" id="loginEmail" autocomplete="email"></div>
+                    <div class="field"><label for="loginPass">Mật khẩu</label><input type="password" id="loginPass" autocomplete="current-password"></div>
+                    <button type="submit" class="btn btn-block">Đăng nhập và đặt hàng</button>
+                </form>
+
+                <form id="registerForm" novalidate hidden>
+                    <h2>Tạo tài khoản mới</h2>
+                    <div class="msg-error" id="registerMsg" hidden></div>
+                    <div class="field"><label for="regName">Họ và tên</label><input type="text" id="regName" autocomplete="name"></div>
+                    <div class="field"><label for="regEmail">Email</label><input type="email" id="regEmail" autocomplete="email"></div>
+                    <div class="field"><label for="regPass">Mật khẩu (ít nhất 6 ký tự)</label><input type="password" id="regPass" autocomplete="new-password"></div>
+                    <div class="field"><label for="regPass2">Nhập lại mật khẩu</label><input type="password" id="regPass2" autocomplete="new-password"></div>
+                    <button type="submit" class="btn btn-block">Đăng ký</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <footer>
+        <p><b>Nhóm Crafti3</b> - project cuối kỳ</p>
+        <p>Email: Crafti3@gmail.com | Hotline: 09xxxxxxxx</p>
+    </footer>
+
+    <!-- Thứ tự quan trọng: sanpham.js (dữ liệu + giỏ hàng) trước, giohang.js sau -->
+    <script src="sanpham.js"></script>
+    <script src="giohang.js"></script>
+</body>
+</html>
