@@ -222,6 +222,20 @@
         }
 
         /* Phần Responsive:))*/
+        @media (max-width: 800px) {
+            section { padding: 40px 0; }
+            .hero { padding: 40px 20px; margin: 20px 12px 0; }
+            .hero h1 { font-size: 2rem; }
+            .about { margin-top: 60px; }
+            .about h3 { padding: 0 20px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .product-title h1 { font-size: 1.4rem; padding: 0 16px; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .product-img { height: 130px; font-size: 50px; }
+        }
+        @media (max-width: 480px) {
+            .product-grid { grid-template-columns: 1fr; }
+        }
 
     </style>
 </head>
