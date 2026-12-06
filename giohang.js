@@ -1,10 +1,29 @@
-const SHIP_FEE = 25000;
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
+const firebaseConfig = {
+    apiKey: "AIzaSyBqjpqxEUvu1HSedKow-_gtS25zMqb0aMA",
+    authDomain: "craftie-2dab8.firebaseapp.com",
+    projectId: "craftie-2dab8",
+    storageBucket: "craftie-2dab8.firebasestorage.app",
+    messagingSenderId: "198094658377",
+    appId: "1:198094658377:web:5b55533cde7350e3f05898",
+    measurementId: "G-KXJJTH625G"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+let firebaseUser = null;
+let authChecked = false;
+
+const SHIP_FEE = 25000;
 const $ = id => document.getElementById(id);
+
 function esc(s) {
     return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
-const maxQty = p => p.stock || 99;   // sản phẩm chưa có trường stock thì tối đa 99
+const maxQty = p => p.stock || 99;
 
 /* Bỏ sản phẩm không còn tồn tại, giới hạn số lượng */
 function cleanCart() {
@@ -43,7 +62,6 @@ function setQty(id, qty) {
     saveCart(cart);
     renderCart();
 }
-
 
 function renderCart() {
     const cart = cleanCart();
@@ -88,7 +106,7 @@ function renderSummary(cart) {
     $("sumTotal").textContent = money(c.total);
 }
 
-
+/* Sự kiện tăng / giảm / xóa sản phẩm */
 $("cartRows").addEventListener("click", e => {
     const btn = e.target.closest("[data-act]");
     if (!btn || btn.tagName === "INPUT") return;
@@ -103,6 +121,7 @@ $("cartRows").addEventListener("click", e => {
         showToast("Đã xoá sản phẩm khỏi giỏ");
     }
 });
+
 $("cartRows").addEventListener("change", e => {
     if (e.target.dataset.act === "input") {
         setQty(Number(e.target.closest(".cart-row").dataset.id), parseInt(e.target.value) || 1);
@@ -116,22 +135,72 @@ $("clearBtn").addEventListener("click", () => {
 
 $("checkoutForm").addEventListener("submit", e => e.preventDefault());
 
-/*điền sãn thông tin*/
-function prefillFromAccount() {
+/* ========== LIÊN KẾT DỮ LIỆU TÀI KHOẢN FIREBASE ========== */
+function prefillFromFirebase(user) {
+    if (!user) return;
+    // Lấy thông tin giao hàng đã lưu trước đó theo UID (nếu có)
+    let savedShipping = {};
     try {
-        const email = localStorage.getItem("hc_current");
-        const user = (JSON.parse(localStorage.getItem("hc_users")) || {})[email];
-        if (!user) return;
-        const addr = (user.addresses || []).find(a => a.def) || (user.addresses || [])[0];
-        $("coName").value = addr ? addr.name : user.name;
-        $("coPhone").value = addr ? addr.phone : (user.phone || "");
-        if (addr) $("coAddr").value = addr.address;
+        savedShipping = JSON.parse(localStorage.getItem("crafti3_shipping_" + user.uid)) || {};
     } catch (e) {}
+
+    if (!$("coName").value.trim()) {
+        $("coName").value = savedShipping.name || user.displayName || "";
+    }
+    if (!$("coPhone").value.trim() && savedShipping.phone) {
+        $("coPhone").value = savedShipping.phone;
+    }
+    if (!$("coAddr").value.trim() && savedShipping.addr) {
+        $("coAddr").value = savedShipping.addr;
+    }
 }
 
+function updateAuthUI(user) {
+    const navLoginLink = document.querySelector('.nav a[href="login.html"]');
+    const orderBtn = $("orderBtn");
+    const authNotice = $("authNotice");
+
+    if (user) {
+        const shortName = user.displayName || user.email.split("@")[0];
+        if (navLoginLink) navLoginLink.textContent = "👤 " + shortName;
+        if (orderBtn) orderBtn.textContent = "Đặt hàng";
+        if (authNotice) {
+            authNotice.innerHTML = `Đang đặt hàng với tài khoản: <b>${esc(user.email)}</b>`;
+        }
+        prefillFromFirebase(user);
+    } else {
+        if (navLoginLink) navLoginLink.textContent = "Đăng nhập";
+        if (orderBtn) orderBtn.textContent = "Đăng nhập để đặt hàng";
+        if (authNotice) {
+            authNotice.innerHTML = `Bạn cần <a href="login.html?redirect=GioHang.html" style="color:#54d8da; font-weight:bold;">đăng nhập</a> để hoàn tất thanh toán.`;
+        }
+    }
+}
+
+onAuthStateChanged(auth, (user) => {
+    firebaseUser = user;
+    authChecked = true;
+    updateAuthUI(user);
+});
+
+/* ========== XỬ LÝ ĐẶT HÀNG ========== */
 $("orderBtn").addEventListener("click", () => {
     if (cleanCart().length === 0) return renderCart();
-    if (!currentUser()) { openAuth(); return; }
+
+    if (!authChecked) {
+        showToast("Đang kiểm tra trạng thái đăng nhập...");
+        return;
+    }
+
+    // Chưa đăng nhập -> chuyển sang login.html kèm tham số quay lại
+    if (!firebaseUser) {
+        showToast("Vui lòng đăng nhập để tiếp tục thanh toán!");
+        setTimeout(() => {
+            window.location.href = "login.html?redirect=GioHang.html";
+        }, 700);
+        return;
+    }
+
     placeOrder();
 });
 
@@ -140,6 +209,7 @@ function placeOrder() {
     const name = $("coName").value.trim();
     const phone = $("coPhone").value.trim();
     const addr = $("coAddr").value.trim();
+    const note = $("coNote").value.trim();
 
     let error = "";
     if (!name) error = "Vui lòng nhập họ và tên người nhận.";
@@ -161,99 +231,40 @@ function placeOrder() {
     const pay = document.querySelector('input[name="pay"]:checked').value;
     const payText = { cod: "thanh toán khi nhận hàng", bank: "chuyển khoản ngân hàng", momo: "ví điện tử" }[pay];
 
-    // Demo: chưa gửi đơn lên máy chủ. Chỉ xoá giỏ và hiện thông báo.
+    // Lưu lại thông tin giao hàng cho lần mua sau + lưu lịch sử đơn hàng theo tài khoản
+    try {
+        localStorage.setItem("crafti3_shipping_" + firebaseUser.uid, JSON.stringify({ name, phone, addr }));
+
+        const orderKey = "crafti3_orders_" + firebaseUser.uid;
+        const orders = JSON.parse(localStorage.getItem(orderKey)) || [];
+        orders.unshift({
+            code,
+            date: new Date().toLocaleString("vi-VN"),
+            items: cart,
+            total: c.total,
+            pay: payText,
+            shipping: { name, phone, addr, note }
+        });
+        localStorage.setItem(orderKey, JSON.stringify(orders));
+    } catch (e) {}
+
+    // Xóa giỏ hàng và hiển thị màn hình hoàn tất
     saveCart([]);
     $("cartView").hidden = true;
     $("emptyView").hidden = true;
     $("pageTitle").hidden = true;
     $("doneView").hidden = false;
     $("doneCode").textContent = "Mã đơn hàng: #" + code;
-    $("doneText").textContent = "Cảm ơn " + name + "! Đơn hàng " + money(c.total) + " (" + payText +
+    $("doneText").textContent = "Cảm ơn " + name + " (" + firebaseUser.email + ")! Đơn hàng " + money(c.total) + " (" + payText +
         ") sẽ được giao tới: " + addr;
     updateCartCount();
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-///---------------------------
-function loadUsers() {
-    try { return JSON.parse(localStorage.getItem("hc_users")) || {}; } catch (e) { return {}; }
-}
-function saveUsers(u) { try { localStorage.setItem("hc_users", JSON.stringify(u)); } catch (e) {} }
-function setCurrentEmail(email) { try { localStorage.setItem("hc_current", email); } catch (e) {} }
-function currentUser() {
-    try { return loadUsers()[localStorage.getItem("hc_current")] || null; } catch (e) { return null; }
-}
-
-async function hashPass(pass) {
-    try {
-        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("hc:" + pass));
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-    } catch (e) {
-        return "b64:" + btoa(unescape(encodeURIComponent("hc:" + pass)));
-    }
-}
-function showErr(el, text) { el.textContent = text; el.hidden = false; }
-
-function openAuth() {
-    $("authModal").hidden = false;
-    switchTab("login");
-    $("loginEmail").focus();
-}
-function closeAuth() { $("authModal").hidden = true; }
-function switchTab(which) {
-    const isLogin = which === "login";
-    $("tabLogin").classList.toggle("active", isLogin);
-    $("tabRegister").classList.toggle("active", !isLogin);
-    $("loginForm").hidden = !isLogin;
-    $("registerForm").hidden = isLogin;
-}
-$("tabLogin").addEventListener("click", () => switchTab("login"));
-$("tabRegister").addEventListener("click", () => switchTab("register"));
-$("authClose").addEventListener("click", closeAuth);
-$("authModal").addEventListener("click", e => { if (e.target.id === "authModal") closeAuth(); });   // bấm nền để đóng
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeAuth(); });
-
-function afterAuth(user) {
-    closeAuth();
-    const addr = (user.addresses || []).find(a => a.def) || (user.addresses || [])[0];
-    if (!$("coName").value.trim())  $("coName").value  = addr ? addr.name  : user.name;
-    if (!$("coPhone").value.trim()) $("coPhone").value = addr ? addr.phone : (user.phone || "");
-    if (!$("coAddr").value.trim() && addr) $("coAddr").value = addr.address;
-    showToast("Xin chào " + user.name + "!");
-    placeOrder();
-}
-
-$("loginForm").addEventListener("submit", async e => {
-    e.preventDefault();
-    const msg = $("loginMsg");
-    const email = $("loginEmail").value.trim().toLowerCase();
-    const pass = $("loginPass").value;
-    if (!email || !pass) return showErr(msg, "Vui lòng nhập email và mật khẩu.");
-    const user = loadUsers()[email];
-    if (!user || user.passHash !== await hashPass(pass)) return showErr(msg, "Email hoặc mật khẩu không đúng.");
-    setCurrentEmail(email);
-    e.target.reset(); msg.hidden = true;
-    afterAuth(user);
-});
-
-$("registerForm").addEventListener("submit", async e => {
-    e.preventDefault();
-    const msg = $("registerMsg");
-    const name = $("regName").value.trim();
-    const email = $("regEmail").value.trim().toLowerCase();
-    const pass = $("regPass").value, pass2 = $("regPass2").value;
-    if (!name) return showErr(msg, "Vui lòng nhập họ và tên.");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr(msg, "Email không hợp lệ.");
-    if (pass.length < 6) return showErr(msg, "Mật khẩu phải có ít nhất 6 ký tự.");
-    if (pass !== pass2) return showErr(msg, "Hai mật khẩu nhập lại không khớp.");
-    const users = loadUsers();
-    if (users[email]) return showErr(msg, "Email này đã được đăng ký. Hãy chuyển sang tab Đăng nhập.");
-    users[email] = { name: name, email: email, passHash: await hashPass(pass), phone: "", birthday: "", gender: "", addresses: [] };
-    saveUsers(users);
-    setCurrentEmail(email);
-    e.target.reset(); msg.hidden = true;
-    afterAuth(users[email]);
-});
-
 renderCart();
-prefillFromAccount();
+window.addEventListener("crafti3:auth-change", (e) => {
+    const user = e.detail ? e.detail.user : null;
+    firebaseUser = user;
+    authChecked = true;
+    updateAuthUI(user);
+});
