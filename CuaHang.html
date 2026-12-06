@@ -254,6 +254,24 @@
         }
         .btn-add:hover { background: #fdcdcd; }
         .empty { grid-column: 1 / -1; text-align: center; padding: 40px; color: #666; }
+
+        /*Responsive*/
+        @media (max-width: 800px) {
+            .shop { grid-template-columns: 1fr; gap: 15px; padding: 20px 0 40px; }
+            .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+            .filter-box { margin-bottom: 0; }
+            .breadcrumb { margin-left: 20px; }
+            .search-bar { padding: 15px 60px 15px 15px; }
+            .cart-link { right: 12px; }
+        }
+        @media (max-width: 480px) {
+            .sidebar { grid-template-columns: 1fr; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .product-img { height: 110px; font-size: 48px; }
+            .product-info { padding: 10px; }
+            .product-info h3 { font-size: 14px; }
+            .toast { left: 15px; right: 15px; bottom: 15px; text-align: center; }
+        }
     </style>
 </head>
 <body>
