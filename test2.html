@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài khoản - CRAFTI3</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-box {
+            max-width: 420px;
+            margin: 60px auto;
+            background: #fff;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #fae2e2;
+        }
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #999;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .auth-tab.active {
+            color: #ffb6ba;
+            border-bottom: 3px solid #ffb6ba;
+        }
+        .auth-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #cadede;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .auth-form input:focus {
+            outline: none;
+            border-color: #ffb6ba;
+        }
+        .auth-form button {
+            width: 100%;
+            cursor: pointer;
+        }
+        .auth-form button:disabled,
+        .btn-google:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        /*tbao*/
+        .alert {
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .alert.error {
+            background-color: #fef2f2;
+            color: #ef4444;
+            border: 1px solid #fecaca;
+            display: block;
+        }
+        .alert.success {
+            background-color: #ecfdf5;
+            color: #10b981;
+            border: 1px solid #a7f3d0;
+            display: block;
+        }
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 18px 0 14px;
+            color: #999;
+            font-size: 13px;
+        }
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid #fae2e2;
+        }
+        .divider span {
+            padding: 0 10px;
+        }
+        .btn-google {
+            width: 100%;
+            padding: 11px;
+            background-color: #fff;
+            color: #444;
+            border: 1px solid #cadede;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .btn-google:hover:not(:disabled) {
+            background-color: #fff9f9;
+            border-color: #ffb6ba;
+        }
+        /*pro5 sau khi login*/
+        .hidden {
+            display: none !important;
+        }
+        .profile-title {
+            text-align: center;
+            margin: 0 0 6px;
+            color: #444;
+        }
+        .profile-subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+            margin: 0 0 20px;
+        }
+        .profile-card {
+            background-color: #fffafa;
+            border: 1px solid #fae2e2;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+            word-break: break-word;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #fae2e2;
+        }
+        .avatar-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #fae2e2;
+        }
+        .profile-item {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+        .profile-item:last-child {
+            margin-bottom: 0;
+        }
+        .profile-item span {
+            font-weight: 600;
+            color: #333;
+        }
+        .btn-logout {
+            width: 100%;
+            padding: 12px;
+            background-color: #ef4444;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-logout:hover {
+            background-color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+    <header class="menu">
+        <a href="index.html" class="logo"><b>Crafti3</b></a>
+        <ul class="nav">
+            <li><a href="tintuc.html">Tin tức</a></li>
+            <li><a href="about.html">Giới thiệu</a></li>
+            <li>
+                <a href="shop.html">Sản phẩm</a>
+                <ul>
+                    <li><a href="chitiet.html">Đồ len</a></li>
+                    <li><a href="chitiet.html">Gốm</a></li>
+                    <li><a href="chitiet.html">Vòng tay</a></li>
+                    <li><a href="chitiet.html">Pin cài</a></li>
+                    <li><a href="chitiet.html">Thiệp</a></li>
+                    <li><a href="chitiet.html">Khác</a></li>
+                </ul>
+            </li>
+            <li><a href="tuyendung.html">Tuyển dụng</a></li>
+            <li><a href="dieukhoan.html">Điều khoản</a></li>
+            <li><a href="baomat.html">Bảo mật</a></li>
+            <li><a href="index.html#lh">Liên hệ</a></li>
+            <li><a href="test2.html" class="active">Đăng nhập</a></li>
+        </ul>
+    </header>
+
+    <div class="auth-box">
+        <div id="alertBox" class="alert"></div>
+
+        <!-- login / sign in -->
+        <div id="authSection">
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="tabLogin">Đăng nhập</div>
+                <div class="auth-tab" id="tabRegister">Đăng ký</div>
+            </div>
+
+            <div id="loginView">
+                <form id="loginForm" class="auth-form">
+                    <input type="email" id="loginEmail" placeholder="Email của bạn" required>
+                    <input type="password" id="loginPassword" placeholder="Mật khẩu" required>
+                    <button type="submit" id="loginBtn" class="btn">Đăng nhập</button>
+                </form>
+
+                <div class="divider"><span>hoặc</span></div>
+
+                <button type="button" class="btn-google" id="googleLoginBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.765-5.17 3.765-9.72z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                    </svg>
+                    Đăng nhập bằng Google
+                </button>
+            </div>
+
+            <!-- FORM ĐĂNG KÝ -->
+            <form id="registerForm" class="auth-form hidden">
+                <input type="text" id="regName" placeholder="Họ và tên" required>
+                <input type="email" id="regEmail" placeholder="Email" required>
+                <input type="password" id="regPassword" placeholder="Tạo mật khẩu (tối thiểu 6 ký tự)" minlength="6" required>
+                <input type="password" id="regConfirmPassword" placeholder="Xác nhận mật khẩu" required>
+                <button type="submit" id="registerBtn" class="btn">Tạo tài khoản</button>
+            </form>
+        </div>
+
+        <!-- KHU VỰC TRANG CÁ NHÂN SAU KHI ĐĂNG NHẬP -->
+        <div id="dashboardSection" class="hidden">
+            <h2 class="profile-title">Trang cá nhân</h2>
+            <p class="profile-subtitle">Chào mừng bạn đến với Crafti3</p>
+
+            <div class="profile-card">
+                <div class="profile-header">
+                    <img id="userPhotoDisplay" class="avatar-img hidden" alt="Ảnh đại diện">
+                    <div>
+                        <div class="profile-item">Họ và tên: <span id="userNameDisplay"></span></div>
+                        <div class="profile-item">Email: <span id="userEmailDisplay"></span></div>
+                    </div>
+                </div>
+                <div class="profile-item">UID: <span id="userUidDisplay"></span></div>
+                <div class="profile-item">Phương thức: <span id="userProviderDisplay"></span></div>
+                <div class="profile-item">Ngày tạo: <span id="userDateDisplay"></span></div>
+            </div>
+
+            <button type="button" class="btn-logout" id="logoutBtn">Đăng xuất</button>
+        </div>
+    </div>
+
+    <footer>
+        <p><b>Nhóm Crafti3</b> - project cuối kỳ</p>
+        <p>Email: Crafti3@gmail.com | Hotline: 09xxxxxxxx</p>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signOut,
+            onAuthStateChanged,
+            updateProfile
+        } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBqjpqxEUvu1HSedKow-_gtS25zMqb0aMA",
+            authDomain: "craftie-2dab8.firebaseapp.com",
+            projectId: "craftie-2dab8",
+            storageBucket: "craftie-2dab8.firebasestorage.app",
+            messagingSenderId: "198094658377",
+            appId: "1:198094658377:web:5b55533cde7350e3f05898",
+            measurementId: "G-KXJJTH625G"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const googleProvider = new GoogleAuthProvider();
+
+        const authSection = document.getElementById("authSection");
+        const dashboardSection = document.getElementById("dashboardSection");
+        const loginView = document.getElementById("loginView");
+        const registerForm = document.getElementById("registerForm");
+        const tabLogin = document.getElementById("tabLogin");
+        const tabRegister = document.getElementById("tabRegister");
+        const alertBox = document.getElementById("alertBox");
+
+        function showAlert(message, type) {
+            alertBox.textContent = message;
+            alertBox.className = `alert ${type}`;
+        }
+
+        function clearAlert() {
+            alertBox.className = "alert";
+            alertBox.textContent = "";
+        }
+
+        function switchTab(mode) {
+            clearAlert();
+            const isLogin = mode === "login";
+            loginView.classList.toggle("hidden", !isLogin);
+            registerForm.classList.toggle("hidden", isLogin);
+            tabLogin.classList.toggle("active", isLogin);
+            tabRegister.classList.toggle("active", !isLogin);
+        }
+
+        tabLogin.addEventListener("click", () => switchTab("login"));
+        tabRegister.addEventListener("click", () => switchTab("register"));
+
+        function mapAuthError(code) {
+            switch (code) {
+                case "auth/email-already-in-use":
+                    return "Email này đã được đăng ký trên hệ thống.";
+                case "auth/invalid-email":
+                    return "Định dạng email không hợp lệ.";
+                case "auth/weak-password":
+                    return "Mật khẩu quá yếu (cần ít nhất 6 ký tự).";
+                case "auth/invalid-credential":
+                case "auth/user-not-found":
+                case "auth/wrong-password":
+                    return "Email hoặc mật khẩu không chính xác.";
+                case "auth/popup-closed-by-user":
+                    return "Bạn đã đóng cửa sổ đăng nhập Google trước khi hoàn tất.";
+                case "auth/popup-blocked":
+                    return "Trình duyệt đã chặn cửa sổ popup. Hãy cho phép popup và thử lại.";
+                case "auth/account-exists-with-different-credential":
+                    return "Email này đã liên kết với phương thức đăng nhập khác.";
+                case "auth/too-many-requests":
+                    return "Thao tác quá nhiều lần. Vui lòng đợi một lát rồi thử lại.";
+                default:
+                    return "Đã xảy ra lỗi xác thực. Vui lòng thử lại.";
+            }
+        }
+
+        function formatProvider(providerId) {
+            if (providerId === "google.com") return "Google";
+            if (providerId === "password") return "Email / Mật khẩu";
+            return providerId || "Firebase";
+        }
+
+        // Theo dõi trạng thái đăng nhập real-time từ Firebase
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                const photoEl = document.getElementById("userPhotoDisplay");
+                if (user.photoURL) {
+                    photoEl.src = user.photoURL;
+                    photoEl.classList.remove("hidden");
+                } else {
+                    photoEl.removeAttribute("src");
+                    photoEl.classList.add("hidden");
+                }
+
+                document.getElementById("userNameDisplay").textContent = user.displayName || "(Chưa cập nhật)";
+                document.getElementById("userEmailDisplay").textContent = user.email || "";
+                document.getElementById("userUidDisplay").textContent = user.uid;
+
+                const primaryProvider = user.providerData?.[0]?.providerId;
+                document.getElementById("userProviderDisplay").textContent = formatProvider(primaryProvider);
+
+                const createdTime = user.metadata?.creationTime
+                    ? new Date(user.metadata.creationTime).toLocaleDateString("vi-VN")
+                    : "Không rõ";
+                document.getElementById("userDateDisplay").textContent = createdTime;
+
+                authSection.classList.add("hidden");
+                dashboardSection.classList.remove("hidden");
+            } else {
+                dashboardSection.classList.add("hidden");
+                authSection.classList.remove("hidden");
+            }
+        });
+
+        // Đăng ký tài khoản mới
+        registerForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            clearAlert();
+
+            const name = document.getElementById("regName").value.trim();
+            const email = document.getElementById("regEmail").value.trim();
+            const password = document.getElementById("regPassword").value;
+            const confirmPassword = document.getElementById("regConfirmPassword").value;
+            const btn = document.getElementById("registerBtn");
+
+            if (password !== confirmPassword) {
+                showAlert("Mật khẩu xác nhận không khớp!", "error");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = "Đang xử lý...";
+
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                await updateProfile(cred.user, { displayName: name });
+                document.getElementById("userNameDisplay").textContent = name;
+                e.target.reset();
+            } catch (err) {
+                showAlert(mapAuthError(err.code), "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Tạo tài khoản";
+            }
+        });
+
+        // Đăng nhập bằng Email/Password
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            clearAlert();
+
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value;
+            const btn = document.getElementById("loginBtn");
+
+            btn.disabled = true;
+            btn.textContent = "Đang đăng nhập...";
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                e.target.reset();
+            } catch (err) {
+                showAlert(mapAuthError(err.code), "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Đăng nhập";
+            }
+        });
+
+        // Đăng nhập bằng Google
+        document.getElementById("googleLoginBtn").addEventListener("click", async () => {
+            clearAlert();
+            const btn = document.getElementById("googleLoginBtn");
+            btn.disabled = true;
+
+            try {
+                await signInWithPopup(auth, googleProvider);
+            } catch (err) {
+                showAlert(mapAuthError(err.code), "error");
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        // Đăng xuất
+        document.getElementById("logoutBtn").addEventListener("click", async () => {
+            clearAlert();
+            try {
+                await signOut(auth);
+                switchTab("login");
+                showAlert("Bạn đã đăng xuất thành công.", "success");
+            } catch (err) {
+                showAlert("Không thể đăng xuất. Vui lòng thử lại.", "error");
+            }
+        });
+    </script>
+</body>
+</html>
