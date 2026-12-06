@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
     <title>Tài khoản - CRAFTI3</title>
-    <link rel="stylesheet" href="style.css">
     <style>
         .auth-box {
             max-width: 420px;
@@ -180,29 +180,26 @@
 </head>
 <body>
     <header class="menu">
-        <a href="index.html" class="logo" target="_blank" style="text-decoration: none;">
-            <b>Crafti3</b>
-        </a>
-
+        <a href="index.html" class="logo"><b>Crafti3</b></a>
         <ul class="nav">
             <li><a href="tintuc.html">Tin tức</a></li>
             <li><a href="about.html">Giới thiệu</a></li>
             <li>
-                <a href="CuaHang.html">Sản phẩm</a>
+                <a href="shop.html">Sản phẩm</a>
                 <ul>
-                    <li><a href="CuaHang.html?cat=len">Đồ len</a></li>
-                    <li><a href="CuaHang.html?cat=gom">Gốm</a></li>
-                    <li><a href="CuaHang.html?cat=vongtay">Vòng tay</a></li>
-                    <li><a href="CuaHang.html?cat=pincai">Pin cài</a></li>
-                    <li><a href="CuaHang.html?cat=thiep">Thiệp</a></li>
-                    <li><a href="CuaHang.html?cat=khac">Khác</a></li>
+                    <li><a href="chitiet.html">Đồ len</a></li>
+                    <li><a href="chitiet.html">Gốm</a></li>
+                    <li><a href="chitiet.html">Vòng tay</a></li>
+                    <li><a href="chitiet.html">Pin cài</a></li>
+                    <li><a href="chitiet.html">Thiệp</a></li>
+                    <li><a href="chitiet.html">Khác</a></li>
                 </ul>
             </li>
             <li><a href="tuyendung.html">Tuyển dụng</a></li>
             <li><a href="dieukhoan.html">Điều khoản</a></li>
             <li><a href="baomat.html">Bảo mật</a></li>
-            <li><a href="login.html">Đăng nhập</a></li>
             <li><a href="index.html#lh">Liên hệ</a></li>
+            <li><a href="login.html" class="active">Đăng nhập</a></li>
         </ul>
     </header>
 
@@ -285,7 +282,7 @@
             onAuthStateChanged,
             updateProfile
         } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-
+        
         const firebaseConfig = {
             apiKey: "AIzaSyBqjpqxEUvu1HSedKow-_gtS25zMqb0aMA",
             authDomain: "craftie-2dab8.firebaseapp.com",
@@ -360,10 +357,18 @@
             if (providerId === "password") return "Email / Mật khẩu";
             return providerId || "Firebase";
         }
-
+        const redirectTarget = new URLSearchParams(window.location.search).get("redirect");
         // Theo dõi trạng thái đăng nhập real-time từ Firebase
         onAuthStateChanged(auth, (user) => {
             if (user) {
+                if (redirectTarget) {
+                    showAlert("Đăng nhập thành công! Đang quay lại trang thanh toán...", "success");
+                    setTimeout(() => {
+                        window.location.href = redirectTarget;
+                    }, 800);
+                    return;
+                }
+
                 const photoEl = document.getElementById("userPhotoDisplay");
                 if (user.photoURL) {
                     photoEl.src = user.photoURL;
@@ -475,5 +480,6 @@
             }
         });
     </script>
+    <script type="module" src="js/navi.js"></script>
 </body>
 </html>
